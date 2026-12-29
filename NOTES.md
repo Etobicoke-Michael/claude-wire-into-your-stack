@@ -16,8 +16,8 @@ It reacts: `PostToolUse` on `Edit|Write` runs ESLint on the edited JavaScript fi
 
     claude -p "Compare docs/api.md with the code in routes/ and list any differences in behaviour or status codes. Do not change anything." \
       --tools "Read,Grep,Glob" --allowedTools "Read,Grep,Glob" \
-      --permission-mode manual --strict-mcp-config
+      --permission-mode default --strict-mcp-config
 
-It only needs to read and search. `--allowedTools` alone was not enough: my user settings default to auto mode, and the first run sent requests to the app. `--tools` removes every other built-in tool, `manual` mode turns off auto approval, and `--strict-mcp-config` loads no MCP servers. The second run used only `Read`, `Grep` and `Glob`.
+It only needs to read and search. `--allowedTools` alone was not enough: my user settings default to auto mode, and the first run sent requests to the app. `--tools` removes every other built-in tool, `default` mode overrides my auto setting, so other tool use needs explicit approval, and `--strict-mcp-config` loads no MCP servers. The second run used only `Read`, `Grep` and `Glob`.
 
 It found that the documented status codes match the code, but malformed JSON and unknown routes return HTML errors, and `PUT` saves empty or `null` values. These are left unfixed, since this project does not change the app.
